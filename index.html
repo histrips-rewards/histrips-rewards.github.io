@@ -327,6 +327,45 @@ footer .xm{font:italic 500 clamp(40px,8vw,96px)/1.15 var(--fs);margin-bottom:18p
   .tix{grid-template-columns:1fr}.ts{--r:0deg!important}
   td,th{padding:12px 8px}.hidem{display:none}
 }
+/* guide: welcome pop-up, step-by-step tour, video */
+.hr{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+.hbtn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;border:1px solid var(--gold);background:rgba(246,196,83,.1);color:var(--gold);font-weight:700;font-size:14px;cursor:pointer;transition:background .2s,color .2s}
+.hbtn:hover{background:var(--gold);color:var(--ink)}
+.hbtn i{font-style:normal;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--gold);color:var(--ink);font-size:12px;font-weight:900}
+.gw{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(7,7,7,.74);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:gfade .3s ease}
+.gw[hidden]{display:none}
+@keyframes gfade{from{opacity:0}}
+.gcard{position:relative;max-width:540px;width:100%;max-height:calc(100vh - 32px);overflow:auto;border-radius:22px;border:1px solid rgba(246,196,83,.5);background:radial-gradient(420px 220px at 0 0,rgba(181,15,42,.5),transparent 70%),radial-gradient(420px 220px at 100% 100%,rgba(14,59,44,.75),transparent 70%),#140C07;padding:clamp(22px,4vw,36px);box-shadow:0 30px 90px rgba(0,0,0,.65);animation:gpop .45s cubic-bezier(.2,1.2,.3,1)}
+@keyframes gpop{from{opacity:0;transform:translateY(16px) scale(.96)}}
+.gcard .gk{font:italic 500 19px/1.2 var(--fs);color:var(--gold)}
+.gcard h3{font-size:clamp(28px,4.4vw,40px);margin:8px 0 12px}
+.gcard p{color:rgba(251,244,228,.85);font-size:16px;max-width:44ch}
+.gcard ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.gcard li{display:flex;gap:10px;align-items:baseline;font-size:15px;color:var(--cream)}
+.gcard li b{color:var(--gold);font-weight:800;min-width:2.6em}
+.gbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;align-items:center}
+.gbtns button{border-radius:12px;padding:12px 18px;font-weight:800;font-size:15px;cursor:pointer;border:1px solid var(--gold);background:none;color:var(--gold)}
+.gbtns button.pri{background:var(--gold);color:var(--ink)}
+.gbtns button.skip{border:0;padding:12px 6px;color:var(--mut);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.gx{position:absolute;top:12px;right:14px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--cream);font-size:20px;line-height:1;cursor:pointer}
+.gvid{width:100%;max-height:70vh;border-radius:14px;background:#000;display:block;margin-top:14px}
+.spot{position:fixed;z-index:91;border-radius:18px;pointer-events:none;box-shadow:0 0 0 9999px rgba(7,7,7,.76),0 0 0 2px var(--gold),0 0 46px rgba(246,196,83,.45);transition:top .45s cubic-bezier(.2,.8,.2,1),left .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1)}
+.spot.none{box-shadow:0 0 0 9999px rgba(7,7,7,.76)}
+.tip{position:fixed;z-index:92;width:min(390px,calc(100vw - 32px));border-radius:16px;background:var(--cream);color:var(--ink);padding:18px 22px 16px 30px;box-shadow:0 22px 60px rgba(0,0,0,.6);transition:top .45s cubic-bezier(.2,.8,.2,1),left .45s cubic-bezier(.2,.8,.2,1);
+  -webkit-mask:radial-gradient(circle 11px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 11px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat}
+.tip:before{content:"";position:absolute;left:15px;top:12px;bottom:12px;border-left:2px dashed rgba(181,15,42,.4)}
+.tip .ts2{font-weight:700;font-size:12.5px;color:var(--red)}
+.tip h4{margin:4px 0 6px;font-weight:900;font-stretch:125%;font-size:22px;line-height:1.05;letter-spacing:-.025em}
+.tip p{font-size:15px;line-height:1.45}
+.tip .tb{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.tip .bar{flex:1;height:5px;border-radius:99px;background:rgba(28,16,11,.12);overflow:hidden}
+.tip .bar i{display:block;height:100%;background:var(--red);border-radius:99px;transition:width .4s}
+.tip .nav{display:flex;gap:6px}
+.tip .nav button{border-radius:10px;padding:9px 15px;font-weight:800;font-size:14px;cursor:pointer;border:0;background:var(--red);color:var(--cream)}
+.tip .nav button.bk{background:none;color:var(--ink);opacity:.65;padding:9px 8px}
+.tip .tx{position:absolute;top:6px;right:8px;border:0;background:none;color:var(--ink);opacity:.45;font-size:20px;cursor:pointer;padding:4px 8px}
+@media(max-width:720px){.hbtn{padding:7px 11px;font-size:13px}.tip{left:16px!important;width:calc(100vw - 32px);top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 
@@ -335,7 +374,7 @@ footer .xm{font:italic 500 clamp(40px,8vw,96px)/1.15 var(--fs);margin-bottom:18p
 
 <div class="top"><div class="bokeh" id="bokeh" aria-hidden="true"></div>
 <div class="in">
-  <header><span class="logo"><b>Hi</b>Strips</span><span class="day" id="pill">December Advent 2026</span></header>
+  <header><span class="logo"><b>Hi</b>Strips</span><span class="hr"><span class="day" id="pill">December Advent 2026</span><button class="hbtn" id="howBtn" type="button" aria-haspopup="dialog"><i>?</i>How it works</button></span></header>
   <div class="hero" id="hero"></div>
   <div class="stats" id="stats"></div>
 </div></div>
@@ -455,6 +494,7 @@ footer .xm{font:italic 500 clamp(40px,8vw,96px)/1.15 var(--fs);margin-bottom:18p
   </ul>
 </div></section>
 
+<div class="gw" id="gw" hidden role="dialog" aria-modal="true" aria-labelledby="gT"><div class="gcard" id="gcard"></div></div>
 <footer><div class="in"><div class="xm foil">Merry Christmas</div><span class="logo" style="color:#fff"><b>Hi</b>Strips</span><p style="margin-top:10px">From the whole HiStrips team. Questions go in Discord.</p></div></footer>
 
 <script>
@@ -803,6 +843,88 @@ footer .xm{font:italic 500 clamp(40px,8vw,96px)/1.15 var(--fs);margin-bottom:18p
 
   hero(); stats(); menu(); cal(); lastDraw(); jackpot(); gifts(); sellers(); big(); board(); snow(); decor();
   const saved = store.get("hs-dec-name"); if (saved && D.board.some(r => r.name === saved)) { $("#q").value = saved; me(saved); }
+  /* ---------- guide: welcome pop-up, tour, video ---------- */
+  const VIDEO = "video/how-it-works.mp4"; let hasVideo = false;
+  try { const r = await fetch(VIDEO, {method: "HEAD", cache: "no-store"}); hasVideo = r.ok && /video|octet/.test(r.headers.get("content-type") || "video"); } catch (e) {}
+  const GW = $("#gw"), GC = $("#gcard");
+  const closeG = () => { GW.hidden = true; GC.replaceChildren(); document.removeEventListener("keydown", gEsc); };
+  const gEsc = e => { if (e.key === "Escape") closeG(); };
+  const markSeen = () => store.set("hs-dec-guide", "1");
+  function welcome(){
+    markSeen(); GC.replaceChildren(); GW.hidden = false; document.addEventListener("keydown", gEsc);
+    const J = D.jackpot, P = D.presents, x = el("button", "gx", "×"); x.type = "button"; x.setAttribute("aria-label", "Close"); x.addEventListener("click", closeG);
+    const h = el("h3", null, "How the December Advent works"); h.id = "gT";
+    const ul = el("ul");
+    [["$50", "drawn every night. Every approved video is a ticket."], [P[0].v + "+", "videos and the gifts start: " + list(P.map(p => p.prize)) + "."],
+     [usd(J.cap).replace(",000", "k"), "Jackpot that every video fills. Reach " + J.share_at + " videos to share it."], [usd(D.club.usd).replace(",000", "k"), "for the first creator to " + D.club.videos + " videos."]]
+     .forEach(([b, t]) => { const li = el("li"); li.append(el("b", "num", b), t); ul.append(li); });
+    const bt = el("div", "gbtns"), t1 = el("button", "pri", "Take the 1-minute tour"); t1.type = "button"; t1.addEventListener("click", () => { closeG(); tour(0); }); bt.append(t1);
+    if (hasVideo){ const t2 = el("button", null, "Watch the video"); t2.type = "button"; t2.addEventListener("click", video); bt.append(t2); }
+    const sk = el("button", "skip", "I'll look around myself"); sk.type = "button"; sk.addEventListener("click", closeG); bt.append(sk);
+    GC.append(x, el("span", "gk", "Welcome to December"), h, el("p", null, "One thing counts: approved HiStrips videos, 1 to 31 December. Here's the short version:"), ul, bt);
+    setTimeout(() => t1.focus(), 50);
+  }
+  function video(){
+    GC.replaceChildren(); GW.hidden = false; document.addEventListener("keydown", gEsc);
+    const x = el("button", "gx", "×"); x.type = "button"; x.setAttribute("aria-label", "Close"); x.addEventListener("click", closeG);
+    const h = el("h3", null, "How it works in 60 seconds"); h.id = "gT";
+    const v = document.createElement("video"); v.className = "gvid"; v.src = VIDEO; v.controls = true; v.playsInline = true; v.autoplay = true; v.muted = true; v.setAttribute("playsinline", "");
+    const bt = el("div", "gbtns"), t1 = el("button", "pri", "Take the tour"); t1.type = "button"; t1.addEventListener("click", () => { closeG(); tour(0); }); bt.append(t1);
+    GC.append(x, el("span", "gk", "The video"), h, v, bt);
+  }
+  const STEPS = () => { const J = D.jackpot, P = D.presents, S = D.sellers;
+    return [
+      ["#hero", "A new door every day", dayNum() === 0 ? "December starts at midnight New York time. From then a new door opens every day, telling you that night's draw and what it boosts." : "At midnight New York time a new door opens. It tells you tonight's draw and what it boosts. Tap the gift to open today's door."],
+      ["#menu", "Everything you can win", "Draws, gifts, the Jackpot, sales prizes and a " + usd(D.club.usd) + " race. Every prize comes from approved HiStrips videos posted 1 to 31 December."],
+      [".tix", "How tickets work", "Every approved video you post that day is a ticket, no limit. Each day in a row you post adds 1 more ticket, up to +" + ((D.raffle && D.raffle.streak_cap) || 5) + "."],
+      ["#cal", "31 doors, 31 draws", "Each door boosts the tickets: product nights count 10x, 3+ videos in a day count 5x, streak nights, welcome back nights. Tap any door for a worked example."],
+      ["#drawW", "The nightly draw", "Every evening the drum picks one winner from that night's tickets, about 5pm New York time. The winner shows here and is paid the next day. One win per person per week."],
+      ["#jack-s .jgrid", "The Jackpot", "Every approved video adds " + cents(J.per_video) + " to one shared pot (" + cents(J.boost_per_video) + " on " + list(J.boost_days) + " Dec), up to " + usd(J.cap) + ". Reach " + J.share_at + " videos and you share it on 2 January."],
+      ["#you-s .find", "Find yourself", "Type your name as it shows on Trybe to see your rank, your streak and how far you are from every prize."],
+      ["#gift-s .lights", "Gifts while stock lasts", "The first creators to reach each level win: " + P.map(p => p.prize + " at " + p.v).join(", ") + ". Prefer cash? Take the listed value instead."],
+      ["#mm-s", "Sales pay twice", usd(S.prizes[0]) + " every week for the best-selling video, " + list(D.record.map(usd)) + " for the top 3 sellers of the month, the " + D.raise.to + " club and " + usd(D.club.usd) + " for the first to " + D.club.videos + " videos."],
+      [".rules", "The small print", "Only approved videos count, days run midnight to midnight New York time, and AI videos count for sales prizes only. It's all here."],
+      [null, "You're all set", "Post an approved video today and you're in tonight's draw. Good luck, and merry Christmas!"]]; };
+  let ts = null;
+  function tour(i){
+    const steps = STEPS(); endTour();
+    const sp = el("div", "spot"), tip = el("div", "tip"); tip.setAttribute("role", "dialog"); tip.setAttribute("aria-live", "polite"); document.body.append(sp, tip);
+    ts = {i, sp, tip, steps};
+    const onK = e => { if (e.key === "Escape") endTour(); if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); };
+    const onR = () => place(); ts.off = () => { removeEventListener("resize", onR); removeEventListener("scroll", onR, true); document.removeEventListener("keydown", onK); };
+    addEventListener("resize", onR); addEventListener("scroll", onR, true); document.addEventListener("keydown", onK);
+    show();
+  }
+  function endTour(){ if (!ts) return; ts.off(); ts.sp.remove(); ts.tip.remove(); ts = null; }
+  function go(d){ if (!ts) return; const n = ts.i + d; if (n < 0) return; if (n >= ts.steps.length){ endTour(); return; } ts.i = n; show(); }
+  function show(){
+    const [sel, t, txt] = ts.steps[ts.i], tip = ts.tip, last = ts.i === ts.steps.length - 1; tip.replaceChildren();
+    const x = el("button", "tx", "×"); x.type = "button"; x.setAttribute("aria-label", "Close the tour"); x.addEventListener("click", endTour);
+    const tb = el("div", "tb"), bar = el("div", "bar"), bi = el("i"); bi.style.width = ((ts.i + 1) / ts.steps.length * 100) + "%"; bar.append(bi);
+    const nav = el("div", "nav");
+    if (ts.i > 0){ const b = el("button", "bk", "Back"); b.type = "button"; b.addEventListener("click", () => go(-1)); nav.append(b); }
+    const n = el("button", null, last ? "Let's go" : "Next"); n.type = "button"; n.addEventListener("click", () => go(1)); nav.append(n);
+    tb.append(bar, nav); tip.append(x, el("span", "ts2", (ts.i + 1) + " of " + ts.steps.length), el("h4", null, t), el("p", null, txt), tb);
+    const tg = sel && document.querySelector(sel);
+    if (tg){ const r = tg.getBoundingClientRect(); tg.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: r.height < innerHeight * .62 ? "center" : "start"}); }
+    ts.sp.classList.toggle("none", !tg); place(); setTimeout(place, 480); setTimeout(place, 900); setTimeout(() => n.focus({preventScroll: true}), 60);
+    if (last){ const r = n.getBoundingClientRect(); setTimeout(() => confetti(innerWidth / 2, innerHeight / 2), 300); }
+  }
+  function place(){
+    if (!ts) return; const [sel] = ts.steps[ts.i], tg = sel && document.querySelector(sel), sp = ts.sp, tip = ts.tip, pad = 10, mob = innerWidth <= 720;
+    if (!tg){ Object.assign(sp.style, {left: innerWidth / 2 + "px", top: innerHeight / 2 + "px", width: "0px", height: "0px"}); if (!mob){ tip.style.left = (innerWidth - tip.offsetWidth) / 2 + "px"; tip.style.top = (innerHeight - tip.offsetHeight) / 2 + "px"; } return; }
+    const r = tg.getBoundingClientRect(), top = Math.max(8, r.top - pad), bot = Math.min(innerHeight - 8, r.bottom + pad);
+    Object.assign(sp.style, {left: Math.max(8, r.left - pad) + "px", top: top + "px", width: Math.min(innerWidth - 16, r.width + pad * 2) + "px", height: Math.max(0, bot - top) + "px"});
+    if (mob) return;
+    const w = tip.offsetWidth, h = tip.offsetHeight; let y;
+    if (bot + 16 + h < innerHeight) y = bot + 16; else if (top - 16 - h > 0) y = top - 16 - h; else y = innerHeight - h - 24;
+    tip.style.top = y + "px"; tip.style.left = Math.min(Math.max(16, r.left), innerWidth - w - 16) + "px";
+  }
+  $("#howBtn").addEventListener("click", welcome);
+  if (location.hash === "#tour") setTimeout(() => tour(0), 700);
+  else if (location.hash === "#video" && hasVideo) setTimeout(video, 500);
+  else if (!store.get("hs-dec-guide")) setTimeout(welcome, 1300);
+
   const t = dayNum(); if (t >= 1 && t <= 31) $("#pill").textContent = "Day " + t + " of 31";
   let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(cal, 150); });
 })();

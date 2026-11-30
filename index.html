@@ -868,7 +868,7 @@ footer .xm{font:italic 500 clamp(40px,8vw,96px)/1.15 var(--fs);margin-bottom:18p
     GC.replaceChildren(); GW.hidden = false; document.addEventListener("keydown", gEsc);
     const x = el("button", "gx", "×"); x.type = "button"; x.setAttribute("aria-label", "Close"); x.addEventListener("click", closeG);
     const h = el("h3", null, "How it works in 60 seconds"); h.id = "gT";
-    const v = document.createElement("video"); v.className = "gvid"; v.src = VIDEO; v.controls = true; v.playsInline = true; v.autoplay = true; v.muted = true; v.setAttribute("playsinline", "");
+    const v = document.createElement("video"); v.className = "gvid"; v.src = VIDEO; v.poster = "video/poster.jpg"; v.controls = true; v.playsInline = true; v.autoplay = true; v.muted = true; v.setAttribute("playsinline", "");
     const bt = el("div", "gbtns"), t1 = el("button", "pri", "Take the tour"); t1.type = "button"; t1.addEventListener("click", () => { closeG(); tour(0); }); bt.append(t1);
     GC.append(x, el("span", "gk", "The video"), h, v, bt);
   }

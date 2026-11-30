@@ -885,7 +885,7 @@ footer .xm{font:italic 500 clamp(40px,8vw,96px)/1.15 var(--fs);margin-bottom:18p
       ["#gift-s .lights", "Gifts while stock lasts", "The first creators to reach each level win: " + P.map(p => p.prize + " at " + p.v).join(", ") + ". Prefer cash? Take the listed value instead."],
       ["#mm-s", "Sales pay twice", usd(S.prizes[0]) + " every week for the best-selling video, " + list(D.record.map(usd)) + " for the top 3 sellers of the month, the " + D.raise.to + " club and " + usd(D.club.usd) + " for the first to " + D.club.videos + " videos."],
       [".rules", "The small print", "Only approved videos count, days run midnight to midnight New York time, and AI videos count for sales prizes only. It's all here."],
-      [null, "You're all set", "Post an approved video today and you're in tonight's draw. Good luck, and merry Christmas!"]]; };
+      [null, "You're all set", dayNum() === 0 ? "From 1 December, every approved video you post is a ticket in that night's draw. Good luck, and merry Christmas!" : "Post an approved video today and you're in tonight's draw. Good luck, and merry Christmas!"]]; };
   let ts = null;
   function tour(i){
     const steps = STEPS(); endTour();

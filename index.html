@@ -232,6 +232,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 
 /* gifts: a string of lights */
 .lights{position:relative;margin-top:clamp(34px,4vw,56px)}
+.fine{max-width:62ch;margin-top:18px;font-size:12.5px;line-height:1.5;color:var(--mut);opacity:.85}
 .cord{position:absolute;left:0;top:0;width:100%;height:80px}
 .gl{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative}
 .gi{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:calc(var(--dy) - 6px)}
@@ -457,11 +458,12 @@ footer .xm{font:italic 500 clamp(40px,8vw,96px)/1.15 var(--fs);margin-bottom:18p
 <section class="sec rd" id="gift-s" aria-labelledby="gH"><div class="in">
   <p class="kick">Five checkpoints</p>
   <h2 id="gH">Gifts under the tree</h2>
-  <p class="sub">Each gift has a set number. The first creators to reach that many approved videos win one, and you can win every checkpoint you reach. A lit bulb still has gifts left. Prefer cash? Take the listed value instead.</p>
+  <p class="sub">Each gift has a set number. The first creators to reach that many approved videos win one. A lit bulb still has gifts left. Prefer cash? Take the listed value instead.</p>
   <div class="lights">
     <svg class="cord" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 C40 28 70 28 100 26 C170 20 230 44 300 40 C370 36 430 18 500 22 C570 26 630 44 700 40 C770 36 830 22 900 26 C940 28 970 22 1000 14" fill="none" stroke="#1F4D3B" stroke-width="3"/></svg>
     <div class="gl" id="gifts"></div>
   </div>
+  <p class="fine">One gift per creator. You keep the highest one you reach, and your old spot goes to the next creator in line.</p>
 </div></section>
 
 <section class="sec gr" id="mm-s" aria-labelledby="mH"><div class="in">
@@ -488,7 +490,7 @@ footer .xm{font:italic 500 clamp(40px,8vw,96px)/1.15 var(--fs);margin-bottom:18p
     <li><b>US Eastern time</b>A video counts on the day you submit it, midnight to midnight ET. Approval can come later and it still counts for that day.</li>
     <li><b>Nightly draws</b>One draw a night. Tickets: 1 per approved video submitted that day, no limit, plus 1 for each day in a row you have posted, up to 5. The door of the day changes the tickets. One win per creator per week (1 to 7, 8 to 14, 15 to 21, 22 to 31 December). Each night is drawn the next afternoon, about 5pm New York time, once that night's videos are reviewed. Only approved videos are tickets, and the winner is paid the next day.</li>
     <li><b>Draws you can check</b>Draws use a fixed seed, so any result can be re-run and checked. Winners show on the door and in Discord.</li>
-    <li><b>Gifts while stock lasts</b>First to reach the checkpoint wins. Gear can be swapped for cash at the listed value.</li>
+    <li><b>Gifts while stock lasts</b>First to reach the checkpoint wins, one gift per creator (you keep your highest). Gear can be swapped for cash at the listed value.</li>
     <li><b>AI videos</b>AI-generated videos count toward the team goal and for sales prizes: Money Makers, the top 3 sellers and the commission part of the 10% club. They do not count for the nightly draws, gifts, the Jackpot, First to 200 or the 40 videos for the 10% club, and they are not on the board.</li>
     <li><b>Results on 2 January</b>The Jackpot split, the top 3 sellers, the 10% club and the First to 200 bonus are confirmed on 2 January.</li>
   </ul>
@@ -882,7 +884,7 @@ footer .xm{font:italic 500 clamp(40px,8vw,96px)/1.15 var(--fs);margin-bottom:18p
       ["#drawW", "The nightly draw", "Every evening the drum picks one winner from that night's tickets, about 5pm New York time. The winner shows here and is paid the next day. One win per person per week."],
       ["#jack-s .jgrid", "The Jackpot", "Every approved video adds " + cents(J.per_video) + " to one shared pot (" + cents(J.boost_per_video) + " on " + list(J.boost_days) + " Dec), up to " + usd(J.cap) + ". Reach " + J.share_at + " videos and you share it on 2 January."],
       ["#you-s .find", "Find yourself", "Type your name as it shows on Trybe to see your rank, your streak and how far you are from every prize."],
-      ["#gift-s .lights", "Gifts while stock lasts", "The first creators to reach each level win: " + P.map(p => p.prize + " at " + p.v).join(", ") + ". Prefer cash? Take the listed value instead."],
+      ["#gift-s .lights", "Gifts while stock lasts", "The first creators to reach each level win: " + P.map(p => p.prize + " at " + p.v).join(", ") + ". One gift per creator, your highest. Prefer cash? Take the listed value instead."],
       ["#mm-s", "Sales pay twice", usd(S.prizes[0]) + " every week for the best-selling video, " + list(D.record.map(usd)) + " for the top 3 sellers of the month, the " + D.raise.to + " club and " + usd(D.club.usd) + " for the first to " + D.club.videos + " videos."],
       [".rules", "The small print", "Only approved videos count, days run midnight to midnight New York time, and AI videos count for sales prizes only. It's all here."],
       [null, "You're all set", dayNum() === 0 ? "From 1 December, every approved video you post is a ticket in that night's draw. Good luck, and merry Christmas!" : "Post an approved video today and you're in tonight's draw. Good luck, and merry Christmas!"]]; };

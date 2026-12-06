@@ -46,6 +46,13 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .mission p{font-size:17px;max-width:42ch}
 .mission .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .tag{font-weight:700;font-size:14px;padding:7px 12px;background:var(--ink);color:var(--w)}.tag.p{background:var(--gold);color:var(--ink)}
+.focus{margin-top:16px;display:flex;gap:14px;align-items:center;border:1px solid rgba(255,52,146,.45);border-radius:16px;padding:14px 18px;background:linear-gradient(100deg,rgba(255,52,146,.2),rgba(255,255,255,.03) 70%);min-width:0}
+.focus svg{flex:none;width:34px;height:34px;filter:drop-shadow(0 0 10px rgba(246,196,83,.55));animation:zap 2.6s ease-in-out infinite}
+.focus div{min-width:0}.focus b{display:block;font-weight:900;font-stretch:125%;font-size:clamp(19px,2vw,24px);line-height:1.1;letter-spacing:-.02em;color:var(--w)}
+.focus span{display:block;margin-top:4px;font-size:15px;line-height:1.4;color:var(--cream)}.focus em{font-style:normal;font-weight:800;color:var(--gold)}
+.detail .shk{margin-top:12px;font-size:15px;color:var(--cream)}.detail .shk b{color:#FF7DB8}
+@keyframes zap{0%,86%,100%{transform:none;opacity:1}90%{transform:scale(1.18) rotate(-6deg);opacity:.75}94%{transform:scale(.96)}}
+@media (prefers-reduced-motion:reduce){.focus svg{animation:none}}
 .cover{position:absolute;inset:0;background:linear-gradient(160deg,#C9122F,var(--red2));color:var(--cream);border:0;padding:clamp(20px,3vw,34px);cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;transform-origin:left center;transition:transform 1.15s cubic-bezier(.6,0,.2,1);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:inset 0 0 0 2px rgba(246,196,83,.55),0 30px 60px rgba(0,0,0,.45);overflow:hidden}
 .cover:before,.cover:after{content:"";position:absolute}
 .cover:before{top:0;bottom:0;right:20%;width:24px;background:linear-gradient(90deg,var(--gold2),var(--gold),var(--goldl),var(--gold),var(--gold2))}
@@ -551,9 +558,22 @@ footer .xm{font:italic 500 clamp(40px,8vw,96px)/1.15 var(--fs);margin-bottom:18p
     t.append(el("small", null, "Tonight's draw, " + nice(door.date)), el("h3", null, door.title || ""), el("p", null, door.text || ""));
     const tg = el("div", "tags"); if (door.usd) tg.append(el("span", "tag", prizeText(door))); tg.append(el("span", "tag", "1 ticket per video, +1 per day in a row")); if (door.boost) tg.append(el("span", "tag p", "Double day for the Jackpot")); t.append(tg);
     const c = el("button", "cover"); c.type = "button"; c.setAttribute("aria-label", "Open door " + today); c.append(el("b", null, "Door " + today + " is ready."), el("span", null, "Open it")); t.append(c);
-    b.append(t); H.append(a, b);
+    b.append(t, focus(today)); H.append(a, b);
     const key = "hs-dec-door-" + today; if (store.get(key)) t.classList.add("open");
     c.addEventListener("click", () => { t.classList.add("open"); store.set(key, "1"); const r = t.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 2); });
+  }
+
+  /* product focus: the Onyx Shock Alarm is one of the best sellers right now, so every date nudges creators to film it */
+  const isShock = d => d && d.type === "product" && d.product === "onyx_shock", LAST_SHOCK = 19; /* doors stay a surprise: only say more are coming */
+  function shockLine(day){
+    if (isShock(D.doors[day - 1])) return ["Tonight is an Onyx Shock night: every Onyx Shock video counts ", "10x", "."];
+    return day < LAST_SHOCK ? ["More Onyx Shock nights are coming, and on those nights every Onyx Shock video counts ", "10x", "."] : ["Make it your next video.", "", ""];
+  }
+  function focus(day){
+    const f = el("div", "focus"), w = el("div"), s = el("span"), L = shockLine(day);
+    f.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4 13.6h6.2L9 22l10-12.2h-6.3L13.5 2z" fill="#F6C453" stroke="#FFF3C4" stroke-width=".8" stroke-linejoin="round"/></svg>';
+    s.append(isShock(D.doors[day - 1]) ? "" : "One of our best sellers right now. ", L[0]); if (L[1]) s.append(el("em", null, L[1]), L[2]);
+    w.append(el("b", null, "Film the Onyx Shock Alarm"), s); f.append(w); return f;
   }
 
   function stats(){
@@ -687,6 +707,7 @@ footer .xm{font:italic 500 clamp(40px,8vw,96px)/1.15 var(--fs);margin-bottom:18p
     const X = $("#detail"); X.hidden = false; X.replaceChildren();
     X.append(el("small", null, "Door " + d.day + ", " + nice(d.date)), el("h3", null, d.title || ""), el("p", null, d.text || ""));
     const ex = example(d); if (ex){ const e = el("p", "ex"); e.append(el("b", null, "Example: "), ex); X.append(e); }
+    if (!isShock(d) && !d.drawn && !(d.winners && d.winners.length)){ const L = shockLine(d.day), tp = el("p", "shk"); tp.append(el("b", null, "Film the Onyx Shock Alarm. "), "One of our best sellers right now. " + L[0] + L[1] + L[2]); X.append(tp); }
     const m = el("p", "meta");
     if (d.winners && d.winners.length) m.textContent = "Winner: " + d.winners.join(", ") + ", " + usd(d.usd) + (d.tickets ? ". Won with " + fmt(d.winner_tickets) + " of " + fmt(d.tickets) + " tickets from " + fmt(d.entrants) + " creators." : ".");
     else if (d.drawn) m.textContent = "No approved videos that day, so no winner.";
@@ -851,6 +872,7 @@ footer .xm{font:italic 500 clamp(40px,8vw,96px)/1.15 var(--fs);margin-bottom:18p
     D.sellers.weeks.forEach(w => { if (w.winners[0]) items.push("Money Maker week " + w.week + ": " + w.winners[0]); });
     if (D.jackpot.pot) items.push("Jackpot at " + usd(D.jackpot.pot));
     if (items.length < 4) items.push("31 doors", "+$16,000 in prizes", usd(D.club.usd) + " for the first to " + D.club.videos, D.presents[D.presents.length - 1].prize + " at " + D.presents[D.presents.length - 1].v + " videos", "Jackpot up to " + usd(D.jackpot.cap), "A $50 draw every night");
+    items.unshift("Film the Onyx Shock Alarm: one of our best sellers right now");
     const T = $("#tk"); for (let k = 0; k < 2; k++) items.forEach(t => { T.append(el("span", null, t), el("i", null, "✦")); });
     const rv = document.querySelectorAll(".sec .kick, .sec h2, .sec .sub, .menu, .tix, .calw, .jgrid, .facts, .find, .lights, .weeks, .bigs, .tw, .rules"); rv.forEach(e => e.classList.add("rv"));
     if (!("IntersectionObserver" in window) || reduce){ rv.forEach(e => e.classList.add("on")); $("#cal").classList.add("go"); $("#tw").classList.add("go"); return; }

@@ -93,6 +93,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .pc.c-j .amt{font-size:clamp(58px,8.4vw,124px)}
 .pc.c-2{grid-column:span 2;background:radial-gradient(420px 260px at 90% 0%,rgba(14,59,44,.9),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015))}
 .pc.c-w{grid-column:span 2}
+.pc.c-f{grid-column:1/-1}
+.bigs.two{grid-template-columns:repeat(2,1fr)}
 .mini{margin-top:18px}.mini .mt{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
 .mini .mb{height:10px;border-radius:99px;background:rgba(0,0,0,.45);margin-top:8px;overflow:hidden}
 .mini .mb i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold2),var(--gold),var(--goldl),var(--gold),var(--gold2));background-size:200% 100%;animation:foil 2.6s linear infinite;width:0;transition:width 1.8s cubic-bezier(.2,.8,.2,1)}
@@ -310,7 +312,7 @@ footer .xm{font:italic 500 clamp(40px,8vw,96px)/1.15 var(--fs);margin-bottom:18p
   .jgrid{grid-template-columns:1fr}.jarw{width:min(78%,340px)}
   .facts{grid-template-columns:repeat(2,1fr)}
   .weeks{grid-template-columns:repeat(2,1fr)}
-  .bigs{grid-template-columns:1fr}.bg{border-left:0;padding-left:0;padding-bottom:30px;border-bottom:1px solid var(--hair)}.bg:last-child{border-bottom:0}
+  .bigs,.bigs.two{grid-template-columns:1fr}.bg{border-left:0;padding-left:0;padding-bottom:30px;border-bottom:1px solid var(--hair)}.bg:last-child{border-bottom:0}
   .rules{grid-template-columns:1fr}
 }
 @media(max-width:900px){
@@ -492,8 +494,8 @@ footer .xm{font:italic 500 clamp(40px,8vw,96px)/1.15 var(--fs);margin-bottom:18p
     <li><b>Nightly draws</b>One draw a night. Tickets: 1 per approved video submitted that day, no limit, plus 1 for each day in a row you have posted, up to 5. The door of the day changes the tickets. One win per creator per week (1 to 7, 8 to 14, 15 to 21, 22 to 31 December). Each night is drawn the next afternoon, about 5pm New York time, once that night's videos are reviewed. Only approved videos are tickets, and the winner is paid the next day.</li>
     <li><b>Draws you can check</b>Draws use a fixed seed, so any result can be re-run and checked. Winners show on the door and in Discord.</li>
     <li><b>Gifts while stock lasts</b>First to reach the checkpoint wins, one gift per creator (you keep your highest). The First to 200 winner gets the $5,000 instead of a gift. Gear can be swapped for cash at the listed value.</li>
-    <li><b>AI videos</b>AI-generated videos count toward the team goal and for sales prizes: the top 3 sellers and the commission part of the 10% club. They do not count for the nightly draws, gifts, the Jackpot, First to 200 or the 40 videos for the 10% club, and they are not on the board.</li>
-    <li><b>Results on 2 January</b>The Jackpot split, the top 3 sellers, the 10% club and the First to 200 bonus are confirmed on 2 January.</li>
+    <li><b>AI videos</b>AI-generated videos count toward the team goal and for the top 3 sellers. They do not count for the nightly draws, gifts, the Jackpot or First to 200, and they are not on the board.</li>
+    <li><b>Results on 2 January</b>The Jackpot split, the top 3 sellers and the First to 200 bonus are confirmed on 2 January.</li>
     <li><b>Rules can change</b>HiStrips can update, add to or adjust the rewards and these rules during December. Every prize is confirmed by the team before it is paid or sent.</li>
   </ul>
 </div></section>
@@ -574,8 +576,8 @@ footer .xm{font:italic 500 clamp(40px,8vw,96px)/1.15 var(--fs);margin-bottom:18p
     card("", "#cal-s", "Every single night", "$50", "Nightly draw", "Every approved video is a ticket, no limit. " + (d24 && d24.usd ? usd(d24.usd) : "$250") + " on Christmas Eve.");
     card("", "#gift-s", "From " + P[0].v + " videos", P.length + " gifts", "Gear checkpoints", P.map(p => p.prize).join(", ") + ". First there wins.");
     if ((S.prizes || [])[0] > 0) card("", "#mm-s", "Every week", usd(S.prizes[0]), "Money Makers", "For the best-selling video of the week.");
-    card("", "#mm-s", "Most sales", usd(D.record[0]), "Top 3 sellers", "Then " + list(D.record.slice(1).map(usd)) + (D.record_min_videos ? ". Needs " + D.record_min_videos + "+ videos." : "."));
-    card("c-w", "#mm-s", "Only for the top", R.to, "The " + R.to + " club", R.videos + "+ videos and " + usd(R.commission_usd) + "+ commission in December moves you to " + R.to + " from January.");
+    card(R ? "" : "c-f", "#mm-s", "Most sales", usd(D.record[0]), "Top 3 sellers", "Then " + list(D.record.slice(1).map(usd)) + (D.record_min_videos ? ". Needs " + D.record_min_videos + "+ videos." : "."));
+    if (R) card("c-w", "#mm-s", "Only for the top", R.to, "The " + R.to + " club", R.videos + "+ videos and " + usd(R.commission_usd) + "+ commission in December moves you to " + R.to + " from January.");
     if (!reduce && matchMedia("(hover:hover)").matches) M.querySelectorAll(".pc").forEach(c => {
       c.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = "perspective(900px) rotateX(" + (-y * 6) + "deg) rotateY(" + (x * 8) + "deg) translateY(-4px)"; });
       c.addEventListener("pointerleave", () => c.style.transform = "");
@@ -753,7 +755,7 @@ footer .xm{font:italic 500 clamp(40px,8vw,96px)/1.15 var(--fs);margin-bottom:18p
     const nextP = D.presents.find(p => r.videos < p.v);
     if (nextP) goal("Next gift: " + nextP.prize + " at " + nextP.v, r.videos, nextP.v);
     goal("Jackpot share at " + D.jackpot.share_at, r.videos, D.jackpot.share_at);
-    goal(D.raise.to + " club: " + D.raise.videos + " videos (plus " + usd(D.raise.commission_usd) + " commission)", r.videos, D.raise.videos);
+    if (D.raise) goal(D.raise.to + " club: " + D.raise.videos + " videos (plus " + usd(D.raise.commission_usd) + " commission)", r.videos, D.raise.videos);
     goal("First to " + D.club.videos + ": " + usd(D.club.usd), cv, D.club.videos);
     w.append(rk, right); M.append(w);
     document.querySelectorAll("#lb tr").forEach(tr => tr.classList.toggle("hl", tr.dataset.n === r.name));
@@ -789,13 +791,13 @@ footer .xm{font:italic 500 clamp(40px,8vw,96px)/1.15 var(--fs);margin-bottom:18p
       S.prizes.forEach((p, i) => { const r = el("div", "who" + (w.winners[i] ? "" : " tbd")); r.append(el("span", null, w.winners[i] || "Could be you"), el("span", "foil num", usd(p))); c.append(r); }); W.append(c); });
   }
   function big(){
-    const B = $("#big"); B.replaceChildren(); const R = D.raise;
+    const B = $("#big"); B.replaceChildren(); const R = D.raise; B.classList.toggle("two", !R);
     const card = (k, num, h, p, foot) => { const c = el("div", "bg"); c.append(el("span", "k", k), el("div", "n foil num", num), el("h3", null, h), el("p", null, p)); if (foot) c.append(el("p", "foot", foot)); B.append(c); };
     const ct = (D.club.top || []).map((x, i) => (i + 1) + ". " + x.name + " (" + x.videos + ")").join("  ");
     card("One winner", usd(D.club.usd), "First to " + D.club.videos, "The first creator to reach " + D.club.videos + " approved December videos wins " + usd(D.club.usd) + " extra. AI-generated videos do not count toward the " + D.club.videos + ".", D.club.held ? "Being checked. Result announced soon." : D.club.winners.length ? (D.club.confirmed ? "Winner: " : "First there, being checked: ") + D.club.winners.join(", ") : (ct ? "Closest: " + ct : "Nobody on the way yet."));
     const top = (D.top_sellers || []).map((n, i) => (i + 1) + ". " + n).join("  ");
     card("Most sales in December", usd(D.record[0]), "Top 3 sellers", "1st " + usd(D.record[0]) + ", 2nd " + usd(D.record[1]) + ", 3rd " + usd(D.record[2]) + ". The 3 creators with the most sales in December, counted on 31 December." + (D.record_min_videos ? " You need " + D.record_min_videos + " or more approved December videos to qualify." : ""), top ? "Right now: " + top : "");
-    card("Only for the top", R.to, "The " + R.to + " club", "Finish December with " + R.videos + " or more approved videos and " + usd(R.commission_usd) + " or more in commission earned in December, and you move to " + R.to + " commission from January. Both are needed, and AI videos do not count toward the videos.", fmt(R.count) + (R.count === 1 ? " creator is" : " creators are") + " there so far.");
+    if (R) card("Only for the top", R.to, "The " + R.to + " club", "Finish December with " + R.videos + " or more approved videos and " + usd(R.commission_usd) + " or more in commission earned in December, and you move to " + R.to + " commission from January. Both are needed, and AI videos do not count toward the videos.", fmt(R.count) + (R.count === 1 ? " creator is" : " creators are") + " there so far.");
   }
 
   /* ---------- board ---------- */
@@ -887,7 +889,7 @@ footer .xm{font:italic 500 clamp(40px,8vw,96px)/1.15 var(--fs);margin-bottom:18p
       ["#jack-s .jgrid", "The Jackpot", "Every approved video adds " + cents(J.per_video) + " to one shared pot (" + cents(J.boost_per_video) + " on " + list(J.boost_days) + " Dec), up to " + usd(J.cap) + ". Reach " + J.share_at + " videos and you share it on 2 January."],
       ["#you-s .find", "Find yourself", "Type your name as it shows on Trybe to see your rank, your streak and how far you are from every prize."],
       ["#gift-s .lights", "Gifts while stock lasts", "The first creators to reach each level win: " + P.map(p => p.prize + " at " + p.v).join(", ") + ". One gift per creator, your highest, and the First to 200 winner takes the $5,000 instead. Prefer cash? Take the listed value instead."],
-      ["#mm-s", "Sales pay twice", ((S.prizes || [])[0] > 0 ? usd(S.prizes[0]) + " every week for the best-selling video, " : "") + list(D.record.map(usd)) + " for the top 3 sellers of the month, the " + D.raise.to + " club and " + usd(D.club.usd) + " for the first to " + D.club.videos + " videos."],
+      ["#mm-s", "Sales pay twice", ((S.prizes || [])[0] > 0 ? usd(S.prizes[0]) + " every week for the best-selling video, " : "") + list(D.record.map(usd)) + " for the top 3 sellers of the month" + (D.raise ? ", the " + D.raise.to + " club" : "") + " and " + usd(D.club.usd) + " for the first to " + D.club.videos + " videos."],
       [".rules", "The small print", "Only approved videos count, days run midnight to midnight New York time, and AI videos count for sales prizes only. It's all here."],
       [null, "You're all set", dayNum() === 0 ? "From 1 December, every approved video you post is a ticket in that night's draw. Good luck, and merry Christmas!" : "Post an approved video today and you're in tonight's draw. Good luck, and merry Christmas!"]]; };
   let ts = null;

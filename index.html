@@ -1,4 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="HiStrips December rewards: a $50 draw every night, gifts, the Jackpot and more for every approved video."><meta property="og:title" content="HiStrips December Advent"><meta property="og:description" content="31 doors, a $50 draw every night and +$16,000 in prizes for HiStrips creators."><meta name="theme-color" content="#070707"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>HiStrips December Advent</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>HiStrips December Advent</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Playfair+Display:ital,wght@1,500;1,700&display=swap">
 <style>
@@ -46,13 +47,6 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .mission p{font-size:17px;max-width:42ch}
 .mission .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .tag{font-weight:700;font-size:14px;padding:7px 12px;background:var(--ink);color:var(--w)}.tag.p{background:var(--gold);color:var(--ink)}
-.focus{margin-top:16px;display:flex;gap:14px;align-items:center;border:1px solid rgba(255,52,146,.45);border-radius:16px;padding:14px 18px;background:linear-gradient(100deg,rgba(255,52,146,.2),rgba(255,255,255,.03) 70%);min-width:0}
-.focus svg{flex:none;width:34px;height:34px;filter:drop-shadow(0 0 10px rgba(246,196,83,.55));animation:zap 2.6s ease-in-out infinite}
-.focus div{min-width:0}.focus b{display:block;font-weight:900;font-stretch:125%;font-size:clamp(19px,2vw,24px);line-height:1.1;letter-spacing:-.02em;color:var(--w)}
-.focus span{display:block;margin-top:4px;font-size:15px;line-height:1.4;color:var(--cream)}.focus em{font-style:normal;font-weight:800;color:var(--gold)}
-.detail .shk{margin-top:12px;font-size:15px;color:var(--cream)}.detail .shk b{color:#FF7DB8}
-@keyframes zap{0%,86%,100%{transform:none;opacity:1}90%{transform:scale(1.18) rotate(-6deg);opacity:.75}94%{transform:scale(.96)}}
-@media (prefers-reduced-motion:reduce){.focus svg{animation:none}}
 .cover{position:absolute;inset:0;background:linear-gradient(160deg,#C9122F,var(--red2));color:var(--cream);border:0;padding:clamp(20px,3vw,34px);cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;transform-origin:left center;transition:transform 1.15s cubic-bezier(.6,0,.2,1);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:inset 0 0 0 2px rgba(246,196,83,.55),0 30px 60px rgba(0,0,0,.45);overflow:hidden}
 .cover:before,.cover:after{content:"";position:absolute}
 .cover:before{top:0;bottom:0;right:20%;width:24px;background:linear-gradient(90deg,var(--gold2),var(--gold),var(--goldl),var(--gold),var(--gold2))}
@@ -236,9 +230,6 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .bar i{position:relative;display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--gold),var(--goldl));width:0;transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
 .bar i:after{content:"\2726";position:absolute;right:-8px;top:50%;transform:translateY(-52%);color:var(--goldl);font-size:16px;text-shadow:0 0 10px var(--gold)}
 .empty{color:var(--mut);margin-top:22px}
-.picks{display:flex;flex-wrap:wrap;gap:8px;max-width:640px}.picks .empty{flex-basis:100%;margin-bottom:2px}
-.pick{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:9px 16px;color:var(--w);font:600 15px var(--f);cursor:pointer;transition:border-color .2s}
-.pick:hover,.pick:focus-visible{border-color:var(--gold);outline:0}
 
 /* gifts: a string of lights */
 .lights{position:relative;margin-top:clamp(34px,4vw,56px)}
@@ -478,8 +469,8 @@ footer .xm{font:italic 500 clamp(40px,8vw,96px)/1.15 var(--fs);margin-bottom:18p
 
 <section class="sec gr" id="mm-s" aria-labelledby="mH"><div class="in">
   <p class="kick">Sales pay twice</p>
-  <h2 id="mH">Money Makers</h2>
-  <p class="sub">Volume gets you gifts, sales get you paid again on top of your commission. Each week the December video that brought in the most sales wins <b id="mmP" style="color:var(--gold)"></b>. One winner per week.</p>
+  <h2 id="mH">Top sellers</h2>
+  <p class="sub">Volume gets you gifts, sales get you paid again on top of your commission. The 3 creators with the most sales in December win an extra cash prize.</p>
   <div class="weeks" id="weeks"></div>
   <div class="bigs" id="big"></div>
 </div></section>
@@ -501,7 +492,7 @@ footer .xm{font:italic 500 clamp(40px,8vw,96px)/1.15 var(--fs);margin-bottom:18p
     <li><b>Nightly draws</b>One draw a night. Tickets: 1 per approved video submitted that day, no limit, plus 1 for each day in a row you have posted, up to 5. The door of the day changes the tickets. One win per creator per week (1 to 7, 8 to 14, 15 to 21, 22 to 31 December). Each night is drawn the next afternoon, about 5pm New York time, once that night's videos are reviewed. Only approved videos are tickets, and the winner is paid the next day.</li>
     <li><b>Draws you can check</b>Draws use a fixed seed, so any result can be re-run and checked. Winners show on the door and in Discord.</li>
     <li><b>Gifts while stock lasts</b>First to reach the checkpoint wins, one gift per creator (you keep your highest). The First to 200 winner gets the $5,000 instead of a gift. Gear can be swapped for cash at the listed value.</li>
-    <li><b>AI videos</b>AI-generated videos count toward the team goal and for sales prizes: Money Makers, the top 3 sellers and the commission part of the 10% club. They do not count for the nightly draws, gifts, the Jackpot, First to 200 or the 40 videos for the 10% club, and they are not on the board.</li>
+    <li><b>AI videos</b>AI-generated videos count toward the team goal and for sales prizes: the top 3 sellers and the commission part of the 10% club. They do not count for the nightly draws, gifts, the Jackpot, First to 200 or the 40 videos for the 10% club, and they are not on the board.</li>
     <li><b>Results on 2 January</b>The Jackpot split, the top 3 sellers, the 10% club and the First to 200 bonus are confirmed on 2 January.</li>
     <li><b>Rules can change</b>HiStrips can update, add to or adjust the rewards and these rules during December. Every prize is confirmed by the team before it is paid or sent.</li>
   </ul>
@@ -539,8 +530,8 @@ footer .xm{font:italic 500 clamp(40px,8vw,96px)/1.15 var(--fs);margin-bottom:18p
     const H = $("#hero"); H.replaceChildren(); const today = dayNum();
     if (today === 0){
       const a = el("div"), b = el("div"); a.append(el("div", "big num foil", "31"));
-      b.append(el("p", "lbl", "Starts 1 December"), el("h1", null, "31 doors. +$16,000 in prizes."));
-      b.append(el("p", "lead", "December is the record month. A $50 draw every night where every video is a ticket, gifts from 30 videos, a jackpot every video adds to, and on top of the $16,000, $5,000 extra for the first creator to reach 200 approved videos."));
+      b.append(el("p", "lbl", "Starts 1 December"), el("h1", null, "31 doors. $16,000 in prizes."));
+      b.append(el("p", "lead", "December is the record month. A $50 draw every night where every video is a ticket, gifts from 30 videos, a jackpot every video adds to, and $5,000 for the first creator to reach 200 approved videos."));
       const cd = el("div", "cd num"); b.append(cd); H.append(a, b);
       const tick = () => { const ms = Math.max(0, Date.parse(D.open_utc) - now()); const s = Math.floor(ms / 1000), v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60], l = ["days","hours","mins","secs"]; cd.replaceChildren(...v.map((n, i) => { const d = el("div"); d.append(el("b", "foil", pad(n)), el("span", null, l[i])); return d; })); if (ms <= 0) { clearInterval(iv); hero(); cal(); } };
       const iv = setInterval(tick, 1000); tick(); return;
@@ -558,22 +549,9 @@ footer .xm{font:italic 500 clamp(40px,8vw,96px)/1.15 var(--fs);margin-bottom:18p
     t.append(el("small", null, "Tonight's draw, " + nice(door.date)), el("h3", null, door.title || ""), el("p", null, door.text || ""));
     const tg = el("div", "tags"); if (door.usd) tg.append(el("span", "tag", prizeText(door))); tg.append(el("span", "tag", "1 ticket per video, +1 per day in a row")); if (door.boost) tg.append(el("span", "tag p", "Double day for the Jackpot")); t.append(tg);
     const c = el("button", "cover"); c.type = "button"; c.setAttribute("aria-label", "Open door " + today); c.append(el("b", null, "Door " + today + " is ready."), el("span", null, "Open it")); t.append(c);
-    b.append(t, focus(today)); H.append(a, b);
+    b.append(t); H.append(a, b);
     const key = "hs-dec-door-" + today; if (store.get(key)) t.classList.add("open");
     c.addEventListener("click", () => { t.classList.add("open"); store.set(key, "1"); const r = t.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 2); });
-  }
-
-  /* product focus: the Onyx Shock Alarm is one of the best sellers right now, so every date nudges creators to film it */
-  const isShock = d => d && d.type === "product" && d.product === "onyx_shock", LAST_SHOCK = 19; /* doors stay a surprise: only say more are coming */
-  function shockLine(day){
-    if (isShock(D.doors[day - 1])) return ["Tonight is an Onyx Shock night: every Onyx Shock video counts ", "10x", "."];
-    return day < LAST_SHOCK ? ["More Onyx Shock nights are coming, and on those nights every Onyx Shock video counts ", "10x", "."] : ["Make it your next video.", "", ""];
-  }
-  function focus(day){
-    const f = el("div", "focus"), w = el("div"), s = el("span"), L = shockLine(day);
-    f.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4 13.6h6.2L9 22l10-12.2h-6.3L13.5 2z" fill="#F6C453" stroke="#FFF3C4" stroke-width=".8" stroke-linejoin="round"/></svg>';
-    s.append(isShock(D.doors[day - 1]) ? "" : "One of our best sellers right now. ", L[0]); if (L[1]) s.append(el("em", null, L[1]), L[2]);
-    w.append(el("b", null, "Film the Onyx Shock Alarm"), s); f.append(w); return f;
   }
 
   function stats(){
@@ -595,7 +573,7 @@ footer .xm{font:italic 500 clamp(40px,8vw,96px)/1.15 var(--fs);margin-bottom:18p
     card("c-2", "#mm-s", "One winner", usd(D.club.usd), "First to " + D.club.videos, "The first creator to " + D.club.videos + " approved December videos. On top of everything else.");
     card("", "#cal-s", "Every single night", "$50", "Nightly draw", "Every approved video is a ticket, no limit. " + (d24 && d24.usd ? usd(d24.usd) : "$250") + " on Christmas Eve.");
     card("", "#gift-s", "From " + P[0].v + " videos", P.length + " gifts", "Gear checkpoints", P.map(p => p.prize).join(", ") + ". First there wins.");
-    card("", "#mm-s", "Every week", usd(S.prizes[0]), "Money Makers", "For the best-selling video of the week.");
+    if ((S.prizes || [])[0] > 0) card("", "#mm-s", "Every week", usd(S.prizes[0]), "Money Makers", "For the best-selling video of the week.");
     card("", "#mm-s", "Most sales", usd(D.record[0]), "Top 3 sellers", "Then " + list(D.record.slice(1).map(usd)) + (D.record_min_videos ? ". Needs " + D.record_min_videos + "+ videos." : "."));
     card("c-w", "#mm-s", "Only for the top", R.to, "The " + R.to + " club", R.videos + "+ videos and " + usd(R.commission_usd) + "+ commission in December moves you to " + R.to + " from January.");
     if (!reduce && matchMedia("(hover:hover)").matches) M.querySelectorAll(".pc").forEach(c => {
@@ -707,7 +685,6 @@ footer .xm{font:italic 500 clamp(40px,8vw,96px)/1.15 var(--fs);margin-bottom:18p
     const X = $("#detail"); X.hidden = false; X.replaceChildren();
     X.append(el("small", null, "Door " + d.day + ", " + nice(d.date)), el("h3", null, d.title || ""), el("p", null, d.text || ""));
     const ex = example(d); if (ex){ const e = el("p", "ex"); e.append(el("b", null, "Example: "), ex); X.append(e); }
-    if (!isShock(d) && !d.drawn && !(d.winners && d.winners.length)){ const L = shockLine(d.day), tp = el("p", "shk"); tp.append(el("b", null, "Film the Onyx Shock Alarm. "), "One of our best sellers right now. " + L[0] + L[1] + L[2]); X.append(tp); }
     const m = el("p", "meta");
     if (d.winners && d.winners.length) m.textContent = "Winner: " + d.winners.join(", ") + ", " + usd(d.usd) + (d.tickets ? ". Won with " + fmt(d.winner_tickets) + " of " + fmt(d.tickets) + " tickets from " + fmt(d.entrants) + " creators." : ".");
     else if (d.drawn) m.textContent = "No approved videos that day, so no winner.";
@@ -763,22 +740,10 @@ footer .xm{font:italic 500 clamp(40px,8vw,96px)/1.15 var(--fs);margin-bottom:18p
   }
 
   /* ---------- you ---------- */
-  const norm = s => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9 ]+/g, "").replace(/\s+/g, " ").trim();
   function me(name){
     const M = $("#me"); M.replaceChildren(); name = (name || "").trim();
-    const q = norm(name), qs = q.replace(/ /g, "");
-    let r = q ? D.board.find(x => norm(x.name) === q || norm(x.name).replace(/ /g, "") === qs) : null;
-    if (!r && q.length >= 2){
-      const words = q.split(" ");
-      const hits = D.board.filter(x => { const n = norm(x.name), nw = n.split(" "); return n.replace(/ /g, "").includes(qs) || words.every(w => nw.some(v => v.startsWith(w))); });
-      if (hits.length === 1) r = hits[0];
-      else if (hits.length > 1){
-        const p = el("div", "picks"); p.append(el("p", "empty", hits.length > 8 ? hits.length + " creators match. Keep typing your full name, or pick yours:" : "Pick your name:"));
-        hits.slice(0, 8).forEach(x => { const b = el("button", "pick", x.name); b.type = "button"; b.addEventListener("click", () => { $("#q").value = x.name; me(x.name); }); p.append(b); });
-        M.append(p); return;
-      }
-    }
-    if (!r){ if (name) M.append(el("p", "empty", "Not on the board yet. Only approved December videos count, and the board updates once a night (it shows videos up to " + nice(D.data_through) + "). Videos still waiting for review, or sent today, show up after they are approved. Check your name is spelled the way it shows on Trybe.")); return; }
+    const r = D.board.find(x => x.name.toLowerCase() === name.toLowerCase());
+    if (!r){ if (name) M.append(el("p", "empty", "No approved December videos under that name yet. Check the spelling matches Trybe, or get your first video in today.")); return; }
     store.set("hs-dec-name", r.name);
     const cv = r.club == null ? r.videos : r.club, w = el("div", "me"), rk = el("div", "rk foil num", "#" + r.rank), right = el("div"), ms = el("div", "mestats");
     rk.append(el("small", null, "on the board"));
@@ -819,7 +784,7 @@ footer .xm{font:italic 500 clamp(40px,8vw,96px)/1.15 var(--fs);margin-bottom:18p
 
   /* ---------- sales ---------- */
   function sellers(){
-    const S = D.sellers, W = $("#weeks"); W.replaceChildren(); $("#mmP").textContent = list(S.prizes.map(usd));
+    const S = D.sellers, W = $("#weeks"); W.replaceChildren(); const mm = (S.prizes || []).some(p => p > 0); W.hidden = !mm; if (!mm) return;
     S.weeks.forEach(w => { const c = el("div", "wk"); c.append(el("b", null, "Week " + w.week), el("small", null, nice(w.start) + " to " + nice(w.end)));
       S.prizes.forEach((p, i) => { const r = el("div", "who" + (w.winners[i] ? "" : " tbd")); r.append(el("span", null, w.winners[i] || "Could be you"), el("span", "foil num", usd(p))); c.append(r); }); W.append(c); });
   }
@@ -871,8 +836,7 @@ footer .xm{font:italic 500 clamp(40px,8vw,96px)/1.15 var(--fs);margin-bottom:18p
     D.presents.forEach(p => { if (p.speed.length) items.push(p.speed[p.speed.length - 1] + " won a " + p.prize.toLowerCase()); });
     D.sellers.weeks.forEach(w => { if (w.winners[0]) items.push("Money Maker week " + w.week + ": " + w.winners[0]); });
     if (D.jackpot.pot) items.push("Jackpot at " + usd(D.jackpot.pot));
-    if (items.length < 4) items.push("31 doors", "+$16,000 in prizes", usd(D.club.usd) + " for the first to " + D.club.videos, D.presents[D.presents.length - 1].prize + " at " + D.presents[D.presents.length - 1].v + " videos", "Jackpot up to " + usd(D.jackpot.cap), "A $50 draw every night");
-    items.unshift("Film the Onyx Shock Alarm: one of our best sellers right now");
+    if (items.length < 4) items.push("31 doors", "$16,000 in prizes", usd(D.club.usd) + " for the first to " + D.club.videos, D.presents[D.presents.length - 1].prize + " at " + D.presents[D.presents.length - 1].v + " videos", "Jackpot up to " + usd(D.jackpot.cap), "A $50 draw every night");
     const T = $("#tk"); for (let k = 0; k < 2; k++) items.forEach(t => { T.append(el("span", null, t), el("i", null, "✦")); });
     const rv = document.querySelectorAll(".sec .kick, .sec h2, .sec .sub, .menu, .tix, .calw, .jgrid, .facts, .find, .lights, .weeks, .bigs, .tw, .rules"); rv.forEach(e => e.classList.add("rv"));
     if (!("IntersectionObserver" in window) || reduce){ rv.forEach(e => e.classList.add("on")); $("#cal").classList.add("go"); $("#tw").classList.add("go"); return; }
@@ -923,7 +887,7 @@ footer .xm{font:italic 500 clamp(40px,8vw,96px)/1.15 var(--fs);margin-bottom:18p
       ["#jack-s .jgrid", "The Jackpot", "Every approved video adds " + cents(J.per_video) + " to one shared pot (" + cents(J.boost_per_video) + " on " + list(J.boost_days) + " Dec), up to " + usd(J.cap) + ". Reach " + J.share_at + " videos and you share it on 2 January."],
       ["#you-s .find", "Find yourself", "Type your name as it shows on Trybe to see your rank, your streak and how far you are from every prize."],
       ["#gift-s .lights", "Gifts while stock lasts", "The first creators to reach each level win: " + P.map(p => p.prize + " at " + p.v).join(", ") + ". One gift per creator, your highest, and the First to 200 winner takes the $5,000 instead. Prefer cash? Take the listed value instead."],
-      ["#mm-s", "Sales pay twice", usd(S.prizes[0]) + " every week for the best-selling video, " + list(D.record.map(usd)) + " for the top 3 sellers of the month, the " + D.raise.to + " club and " + usd(D.club.usd) + " for the first to " + D.club.videos + " videos."],
+      ["#mm-s", "Sales pay twice", ((S.prizes || [])[0] > 0 ? usd(S.prizes[0]) + " every week for the best-selling video, " : "") + list(D.record.map(usd)) + " for the top 3 sellers of the month, the " + D.raise.to + " club and " + usd(D.club.usd) + " for the first to " + D.club.videos + " videos."],
       [".rules", "The small print", "Only approved videos count, days run midnight to midnight New York time, and AI videos count for sales prizes only. It's all here."],
       [null, "You're all set", dayNum() === 0 ? "From 1 December, every approved video you post is a ticket in that night's draw. Good luck, and merry Christmas!" : "Post an approved video today and you're in tonight's draw. Good luck, and merry Christmas!"]]; };
   let ts = null;
@@ -970,4 +934,5 @@ footer .xm{font:italic 500 clamp(40px,8vw,96px)/1.15 var(--fs);margin-bottom:18p
   let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(cal, 150); });
 })();
 </script>
+
 </body></html>
